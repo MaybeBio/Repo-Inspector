@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Report: TensorVis.op_viz</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; padding: 20px; max-width: 1200px; margin: 0 auto; color: #333; }
+        h1, h2, h3 { color: #24292e; border-bottom: 1px solid #eaecef; padding-bottom: .3em; }
+        code { background-color: #f6f8fa; padding: 0.2em 0.4em; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #f6f8fa; padding: 16px; overflow: auto; border-radius: 6px; }
+        blockquote { border-left: 4px solid #dfe2e5; color: #6a737d; padding-left: 1em; margin-left: 0; }
+        
+        /* Table Styles */
+        table { border-collapse: collapse; width: 100%; margin-bottom: 16px; display: block; overflow-x: auto; }
+        th, td { border: 1px solid #dfe2e5; padding: 6px 13px; }
+        th { background-color: #f6f8fa; font-weight: 600; }
+        tr:nth-child(2n) { background-color: #f6f8fa; }
+        
+        .mermaid { margin: 20px 0; text-align: center; }
+        details { margin-bottom: 10px; border: 1px solid #e1e4e8; border-radius: 6px; padding: 8px; }
+        summary { cursor: pointer; font-weight: bold; outline: none; }
+        
+        .edgeLabel {
+            font-size: 11px !important;
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            padding: 2px !important;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Documentation for <code>TensorVis.op_viz</code></h1>
+<blockquote><b>Discovered via:</b> <code>file</code> (original input: <code>../TensorVis/TensorVis/op_viz.py</code>)</blockquote>
+<br>
+<blockquote><b>Note:</b> Analyzed local file/package at <code>/data2/TensorVis/TensorVis/op_viz.py</code>.</blockquote>
+<br>
+<b>File Path:</b> <code>/data2/TensorVis/TensorVis/op_viz.py</code><br>
+<br>
+<h2>🧾 Metadata &amp; Diagnostics</h2>
+- <b>Used candidate:</b> <code>TensorVis.op_viz</code> (constructed_from_file)<br>
+<h3>Tried Candidates</h3>
+<table><thead><tr><th>Candidate</th><th>Hint</th><th>Status</th><th>Error</th></tr></thead><tbody><tr><td><code>TensorVis.op_viz</code></td><td>constructed_from_file</td><td>success</td><td><code></code></td></tr></tbody></table>
+<br>
+- <b>Run Mode:</b> dynamic import (module)<br>
+<h3>sys.path (top 10 entries)</h3>
+<br>
+<pre style="background:#f4f4f4; padding:10px; border-radius:5px;"><code>/
+/data2
+/data2/TensorVis
+/data2/TensorVis/TensorVis
+/home/nicai_zht/miniconda3/envs/zht/bin
+/home/nicai_zht/software/AIUPred-2.1.2
+/home/nicai_zht/miniconda3/envs/zht/lib/python313.zip
+/home/nicai_zht/miniconda3/envs/zht/lib/python3.13
+/home/nicai_zht/miniconda3/envs/zht/lib/python3.13/lib-dynload
+/home/nicai_zht/miniconda3/envs/zht/lib/python3.13/site-packages</code></pre>
+<br>
+<br>
+<h2>🚦 Navigator: How to Drive</h2>
+This section helps you understand how to run this library from the command line or entry points.<br>
+- ✅ <b>Script Entry Point</b>: This module contains an <code>if __name__ == &#x27;__main__&#x27;:</code> block, meaning it can be run directly.<br>
+<br>
+<h3>🐍 Python API Usage (Inferred)</h3>
+Since no CLI entry point was found, here are the likely <b>Python API entry points</b> for your script:<br>
+<br>
+<h4>🚀 Top 10 Recommended Entry Points</h4>
+<table><thead><tr><th>Type</th><th>API</th><th>Description</th></tr></thead><tbody><tr><td><code>C</code></td><td><b>TensorVis.op_viz.OpVisualizer</b>()</td><td>【张量手术台】(Tensor Operation Visualizer)</td></tr></tbody></table>
+<br>
+<blockquote><b>Note:</b> Bold parameters are required. Others are optional.</blockquote>
+<br>
+<h4>🧩 Code Snippets (Auto-Generated)</h4>
+<br>
+<pre style="background:#f4f4f4; padding:10px; border-radius:5px;"><code>import TensorVis.op_viz
+
+# --- Top 10 Core Classes Initialization ---
+# 1. OpVisualizer
+opvisualizer = TensorVis.op_viz.OpVisualizer()</code></pre>
+<br>
+<br>
+_No explicit <code>argparse</code> configuration detected in the main module._<br>
+<br>
+<br>
+<h2>📊 Network &amp; Architecture Analysis</h2>
+<h3>🌍 Top 20 External Dependencies</h3>
+<table><thead><tr><th>Library</th><th>Usage Count</th></tr></thead><tbody><tr><td><b>_frozen_importlib_external</b></td><td>1</td></tr><tr><td><b>_frozen_importlib</b></td><td>1</td></tr></tbody></table>
+<br>
+<br>
+<h3>🕸️ Network Metrics (Advanced)</h3>
+<h4>👑 Top 20 Modules by PageRank (Authority)</h4>
+<table><thead><tr><th>Rank</th><th>Module</th><th>Score</th><th>Type</th><th>Role</th></tr></thead><tbody><tr><td>1</td><td><code>_frozen_importlib_external</code></td><td>0.3701</td><td>External</td><td>External Lib</td></tr><tr><td>2</td><td><code>_frozen_importlib</code></td><td>0.3701</td><td>External</td><td>External Lib</td></tr><tr><td>3</td><td><code>TensorVis.op_viz</code></td><td>0.2597</td><td>Internal</td><td>Data Processing</td></tr></tbody></table>
+<br>
+<br>
+<h3>🗺️ Dependency &amp; Architecture Map</h3>
+<br>
+<div class="mermaid" style="overflow-x: auto;">
+graph TD
+    classDef core fill:#f96,stroke:#333,stroke-width:2px;
+    classDef external fill:#9cf,stroke:#333,stroke-width:1px;
+    id_0[&quot;op_viz&quot;] -.-&gt; id_2[&quot;_frozen_importlib_external&quot;]
+    class id_0 core;
+    class id_2 external;
+    id_0[&quot;op_viz&quot;] -.-&gt; id_1[&quot;_frozen_importlib&quot;]
+    class id_0 core;
+    class id_1 external;
+</div>
+<br>
+<br>
+<h2>🚀 Global Execution Flow &amp; Extraction Guide</h2>
+This graph visualizes how data flows between functions across the entire project.<br>
+<br>
+<div class="mermaid" style="overflow-x: auto;">
+graph TD
+    classDef main fill:#f9f,stroke:#333,stroke-width:2px;
+    classDef func fill:#fff,stroke:#333,stroke-width:1px;
+    f_3[&quot;visualize_matmul&quot;] --&gt;|ax_A&lt;br&gt;A| f_1[&quot;_plot_matrix&quot;]
+    class f_3 func;
+    class f_1 func;
+    f_3[&quot;visualize_matmul&quot;] --&gt;|ax_B&lt;br&gt;B| f_1[&quot;_plot_matrix&quot;]
+    class f_3 func;
+    class f_1 func;
+    f_3[&quot;visualize_matmul&quot;] --&gt;|ax_C&lt;br&gt;C| f_1[&quot;_plot_matrix&quot;]
+    class f_3 func;
+    class f_1 func;
+    f_2[&quot;visualize_broadcast_add&quot;] --&gt;|A| f_1[&quot;_plot_matrix&quot;]
+    class f_2 func;
+    class f_1 func;
+    f_2[&quot;visualize_broadcast_add&quot;] --&gt;|B| f_1[&quot;_plot_matrix&quot;]
+    class f_2 func;
+    class f_1 func;
+    f_2[&quot;visualize_broadcast_add&quot;] --&gt;|C| f_1[&quot;_plot_matrix&quot;]
+    class f_2 func;
+    class f_1 func;
+    f_0[&quot;Main_Script&quot;] --&gt;|Inputs&lt;br&gt;Weights| f_3[&quot;visualize_matmul&quot;]
+    class f_0 main;
+    class f_3 func;
+    f_0[&quot;Main_Script&quot;] --&gt;|Features&lt;br&gt;Bias| f_2[&quot;visualize_broadcast_add&quot;]
+    class f_0 main;
+    class f_2 func;
+</div>
+<br>
+<br>
+<h3>✂️ Navigator: Snippet Extractor</h3>
+Want to use a specific function without the whole library? Here is the <b>Dependency Closure</b> for <b>Top 20</b> key functions.<br>
+<h4>To extract <code>Main_Script</code>:</h4>
+<blockquote>You need these <b>4</b> components:</blockquote>
+<code>Main_Script, _plot_matrix, visualize_broadcast_add, visualize_matmul</code><br>
+<br>
+<h4>To extract <code>visualize_matmul</code>:</h4>
+<blockquote>You need these <b>2</b> components:</blockquote>
+<code>_plot_matrix, visualize_matmul</code><br>
+<br>
+<h4>To extract <code>visualize_broadcast_add</code>:</h4>
+<blockquote>You need these <b>2</b> components:</blockquote>
+<code>_plot_matrix, visualize_broadcast_add</code><br>
+<br>
+<h2>📑 Top-Level API Contents &amp; Logic Flow</h2>
+<h3>📦 Classes</h3>
+<h4><code>class OpVisualizer()</code></h4>
+【张量手术台】(Tensor Operation Visualizer)<br>
+<br>
+<table><thead><tr><th>Method</th><th>Signature</th><th>Description</th></tr></thead><tbody><tr><td><b>visualize_broadcast_add</b></td><td><code>(A, B, title=&#x27;Broadcasting Addition (Bias Add)&#x27;)</code></td><td>可视化广播加法 C = A + B</td></tr><tr><td><b>visualize_matmul</b></td><td><code>(A, B, title=&#x27;Matrix Multiplication (Linear Layer)&#x27;)</code></td><td>可视化矩阵乘法 C = A @ B</td></tr></tbody></table>
+<br>
+<br>
+
+    <!-- Import Mermaid.js -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ 
+            startOnLoad: true, 
+            maxTextSize: 1000000,  
+            maxEdges: 100000, 
+            theme: 'default',
+            flowchart: { 
+                useMaxWidth: false, 
+                htmlLabels: true,
+                rankSpacing: 150, 
+                nodeSpacing: 100,
+                curve: 'basis' 
+            } 
+        });
+    </script>
+</body>
+</html>
+    

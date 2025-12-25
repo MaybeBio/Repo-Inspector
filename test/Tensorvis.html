@@ -1,0 +1,678 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Static Report: Tensorvis.md</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; padding: 20px; max-width: 1200px; margin: 0 auto; color: #333; }
+        h1, h2, h3 { color: #24292e; border-bottom: 1px solid #eaecef; padding-bottom: .3em; }
+        code { background-color: #f6f8fa; padding: 0.2em 0.4em; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #f6f8fa; padding: 16px; overflow: auto; border-radius: 6px; }
+        blockquote { border-left: 4px solid #dfe2e5; color: #6a737d; padding-left: 1em; margin-left: 0; }
+        
+        /* Table Styles */
+        table { border-collapse: collapse; width: 100%; margin-bottom: 16px; display: block; overflow-x: auto; }
+        th, td { border: 1px solid #dfe2e5; padding: 6px 13px; }
+        th { background-color: #f6f8fa; font-weight: 600; }
+        tr:nth-child(2n) { background-color: #f6f8fa; }
+        
+        .mermaid { margin: 20px 0; text-align: center; }
+        details { margin-bottom: 10px; border: 1px solid #e1e4e8; border-radius: 6px; padding: 8px; }
+        summary { cursor: pointer; font-weight: bold; outline: none; }
+        
+        .edgeLabel {
+            font-size: 11px !important;
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            padding: 2px !important;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🕵️ PyStaticInspector Report</h1>
+<blockquote>Analyzed Root: <code>/data2/TensorVis</code></blockquote>
+<br>
+<h2>1. 🚦 Navigator: How to Drive</h2>
+<h3>✅ Detected Entry Points (Scripts)</h3>
+- <code>TensorVis.vis</code> (contains <code>if __name__ == &#x27;__main__&#x27;</code>)<br>
+- <code>TensorVis.cli</code> (contains <code>if __name__ == &#x27;__main__&#x27;</code>)<br>
+- <code>TensorVis.op_viz</code> (contains <code>if __name__ == &#x27;__main__&#x27;</code>)<br>
+<br>
+<h3>🧩 Top Complex Functions (Potential Core Logic)</h3>
+<table><thead><tr><th>Complexity</th><th>Function</th><th>Args</th></tr></thead><tbody><tr><td>34 lines</td><td><code>TensorVis.op_viz.visualize_matmul</code></td><td><code>(A, B, title)</code></td></tr><tr><td>21 lines</td><td><code>TensorVis.inspector.inspect</code></td><td><code>(self)</code></td></tr><tr><td>21 lines</td><td><code>TensorVis.vis.inspect</code></td><td><code>(self)</code></td></tr><tr><td>14 lines</td><td><code>TensorVis.inspector.visualize</code></td><td><code>(self)</code></td></tr><tr><td>14 lines</td><td><code>TensorVis.vis.visualize</code></td><td><code>(self)</code></td></tr><tr><td>14 lines</td><td><code>TensorVis.op_viz.visualize_broadcast_add</code></td><td><code>(A, B, title)</code></td></tr><tr><td>8 lines</td><td><code>TensorVis.cli.inspect_random</code></td><td><code>(shape, name)</code></td></tr><tr><td>7 lines</td><td><code>TensorVis.inspector._guess_dim_names</code></td><td><code>(self)</code></td></tr><tr><td>7 lines</td><td><code>TensorVis.vis._guess_dim_names</code></td><td><code>(self)</code></td></tr><tr><td>7 lines</td><td><code>TensorVis.op_viz._plot_matrix</code></td><td><code>(ax, mat, title)</code></td></tr></tbody></table>
+<br>
+<h2>2. 🕸️ Network &amp; Architecture</h2>
+<h3>Dependency Graph</h3>
+<br>
+<div class="mermaid" style="overflow-x: auto;">
+graph TD
+    classDef internal fill:#f96,stroke:#333,stroke-width:2px;
+    classDef external fill:#9cf,stroke:#333,stroke-width:1px;
+    TensorVis_inspector[&quot;TensorVis.inspector&quot;] --&gt; ext_numpy[&quot;numpy&quot;]
+    class TensorVis_inspector internal;
+    class ext_numpy external;
+    TensorVis_inspector[&quot;TensorVis.inspector&quot;] --&gt; ext_matplotlib[&quot;matplotlib&quot;]
+    class TensorVis_inspector internal;
+    class ext_matplotlib external;
+    TensorVis_inspector[&quot;TensorVis.inspector&quot;] --&gt; ext_itertools[&quot;itertools&quot;]
+    class TensorVis_inspector internal;
+    class ext_itertools external;
+    TensorVis_vis[&quot;TensorVis.vis&quot;] --&gt; ext_numpy[&quot;numpy&quot;]
+    class TensorVis_vis internal;
+    class ext_numpy external;
+    TensorVis_vis[&quot;TensorVis.vis&quot;] --&gt; ext_matplotlib[&quot;matplotlib&quot;]
+    class TensorVis_vis internal;
+    class ext_matplotlib external;
+    TensorVis_vis[&quot;TensorVis.vis&quot;] --&gt; ext_itertools[&quot;itertools&quot;]
+    class TensorVis_vis internal;
+    class ext_itertools external;
+    TensorVis_cli[&quot;TensorVis.cli&quot;] --&gt; ext_typer[&quot;typer&quot;]
+    class TensorVis_cli internal;
+    class ext_typer external;
+    TensorVis_cli[&quot;TensorVis.cli&quot;] --&gt; ext_numpy[&quot;numpy&quot;]
+    class TensorVis_cli internal;
+    class ext_numpy external;
+    TensorVis_cli[&quot;TensorVis.cli&quot;] --&gt; ext_typing[&quot;typing&quot;]
+    class TensorVis_cli internal;
+    class ext_typing external;
+    TensorVis_cli[&quot;TensorVis.cli&quot;] --&gt; ext_inspector[&quot;inspector&quot;]
+    class TensorVis_cli internal;
+    class ext_inspector external;
+    TensorVis_cli[&quot;TensorVis.cli&quot;] --&gt; ext_op_viz[&quot;op_viz&quot;]
+    class TensorVis_cli internal;
+    class ext_op_viz external;
+    TensorVis_op_viz[&quot;TensorVis.op_viz&quot;] --&gt; ext_numpy[&quot;numpy&quot;]
+    class TensorVis_op_viz internal;
+    class ext_numpy external;
+    TensorVis_op_viz[&quot;TensorVis.op_viz&quot;] --&gt; ext_matplotlib[&quot;matplotlib&quot;]
+    class TensorVis_op_viz internal;
+    class ext_matplotlib external;
+</div>
+<br>
+<br>
+<h2>3. 🧠 API Logic Flow (Top 5 Functions)</h2>
+<h3>Flow: <code>TensorVis.op_viz.visualize_matmul</code></h3>
+<br>
+<div class="mermaid" style="overflow-x: auto;">
+flowchart TD
+    classDef input fill:#e3f2fd,stroke:#1565c0;
+    classDef process fill:#fff,stroke:#bdbdbd;
+    classDef decision fill:#f3e5f5,stroke:#7b1fa2,stroke-dasharray: 5 5;
+    Start([Input: A, B, title]):::input
+    N1[&quot;Expr&quot;]:::process
+    Start --&gt; N1
+    N2{&quot;If hasattr(A, &#x27;detach&#x27;)?&quot;}:::decision
+    N1 --&gt; N2
+    N3[&quot;Call: numpy -&gt; A&quot;]:::process
+    N2 --&gt; N3
+    N4[&quot;Merge&quot;]:::process
+    N2 --&gt; N4
+    N3 --&gt; N4
+    N5{&quot;If hasattr(B, &#x27;detach&#x27;)?&quot;}:::decision
+    N4 --&gt; N5
+    N6[&quot;Call: numpy -&gt; B&quot;]:::process
+    N5 --&gt; N6
+    N7[&quot;Merge&quot;]:::process
+    N5 --&gt; N7
+    N6 --&gt; N7
+    N8[&quot;Call: array -&gt; A&quot;]:::process
+    N7 --&gt; N8
+    N9[&quot;Call: array -&gt; B&quot;]:::process
+    N8 --&gt; N9
+    N10{&quot;If A.ndim != 2 or B.ndim != 2?&quot;}:::decision
+    N9 --&gt; N10
+    N11[&quot;Call: print&quot;]:::process
+    N10 --&gt; N11
+    N12([Return]):::input
+    N11 --&gt; N12
+    N13[&quot;Merge&quot;]:::process
+    N10 --&gt; N13
+    N12 --&gt; N13
+    N14{&quot;If A.shape[1] != B.shape[0]?&quot;}:::decision
+    N13 --&gt; N14
+    N15[&quot;Call: print&quot;]:::process
+    N14 --&gt; N15
+    N16([Return]):::input
+    N15 --&gt; N16
+    N17[&quot;Merge&quot;]:::process
+    N14 --&gt; N17
+    N16 --&gt; N17
+    N18[&quot;Process -&gt; C&quot;]:::process
+    N17 --&gt; N18
+    N19[&quot;Call: figure -&gt; fig&quot;]:::process
+    N18 --&gt; N19
+    N20[&quot;Call: subplot2grid -&gt; ax_A&quot;]:::process
+    N19 --&gt; N20
+    N21[&quot;Call: subplot2grid -&gt; ax_B&quot;]:::process
+    N20 --&gt; N21
+    N22[&quot;Call: subplot2grid -&gt; ax_C&quot;]:::process
+    N21 --&gt; N22
+    N23[&quot;Call: subplot2grid -&gt; ax_Eq&quot;]:::process
+    N22 --&gt; N23
+    N24[&quot;Call: _plot_matrix&quot;]:::process
+    N23 --&gt; N24
+    N25[&quot;Call: _plot_matrix&quot;]:::process
+    N24 --&gt; N25
+    N26[&quot;Call: _plot_matrix&quot;]:::process
+    N25 --&gt; N26
+    N27[&quot;Call: Rectangle -&gt; rect_A&quot;]:::process
+    N26 --&gt; N27
+    N28[&quot;Call: add_patch&quot;]:::process
+    N27 --&gt; N28
+    N29[&quot;Call: Rectangle -&gt; rect_B&quot;]:::process
+    N28 --&gt; N29
+    N30[&quot;Call: add_patch&quot;]:::process
+    N29 --&gt; N30
+    N31[&quot;Call: Rectangle -&gt; rect_C&quot;]:::process
+    N30 --&gt; N31
+    N32[&quot;Call: add_patch&quot;]:::process
+    N31 --&gt; N32
+    N33[&quot;Process -&gt; row_vec&quot;]:::process
+    N32 --&gt; N33
+    N34[&quot;Process -&gt; col_vec&quot;]:::process
+    N33 --&gt; N34
+    N35[&quot;Process -&gt; terms&quot;]:::process
+    N34 --&gt; N35
+    N36{&quot;For (a, b)?&quot;}:::decision
+    N35 --&gt; N36
+    N37[&quot;Call: append&quot;]:::process
+    N36 --&gt; N37
+    N38[&quot;After For&quot;]:::process
+    N37 --&gt; N36
+    N36 --&gt; N38
+    N39[&quot;Call: join -&gt; dot_product_str&quot;]:::process
+    N38 --&gt; N39
+    N40[&quot;Call: dot -&gt; result&quot;]:::process
+    N39 --&gt; N40
+    N41[&quot;Process -&gt; formula_text&quot;]:::process
+    N40 --&gt; N41
+    N42[&quot;Call: text&quot;]:::process
+    N41 --&gt; N42
+    N43[&quot;Call: axis&quot;]:::process
+    N42 --&gt; N43
+    N44[&quot;Call: suptitle&quot;]:::process
+    N43 --&gt; N44
+    N45[&quot;Call: tight_layout&quot;]:::process
+    N44 --&gt; N45
+    N46[&quot;Call: show&quot;]:::process
+    N45 --&gt; N46
+    N47([End]):::input
+    N46 --&gt; N47
+</div>
+<br>
+<br>
+<br>
+<h3>Flow: <code>TensorVis.inspector.inspect</code></h3>
+<br>
+<div class="mermaid" style="overflow-x: auto;">
+flowchart TD
+    classDef input fill:#e3f2fd,stroke:#1565c0;
+    classDef process fill:#fff,stroke:#bdbdbd;
+    classDef decision fill:#f3e5f5,stroke:#7b1fa2,stroke-dasharray: 5 5;
+    Start([Input: self]):::input
+    N1[&quot;Expr&quot;]:::process
+    Start --&gt; N1
+    N2[&quot;Call: print&quot;]:::process
+    N1 --&gt; N2
+    N3[&quot;Call: print&quot;]:::process
+    N2 --&gt; N3
+    N4[&quot;Call: _guess_dim_names -&gt; dim_names&quot;]:::process
+    N3 --&gt; N4
+    N5[&quot;Call: join -&gt; shape_str&quot;]:::process
+    N4 --&gt; N5
+    N6[&quot;Call: print&quot;]:::process
+    N5 --&gt; N6
+    N7[&quot;Call: print&quot;]:::process
+    N6 --&gt; N7
+    N8[&quot;Call: print&quot;]:::process
+    N7 --&gt; N8
+    N9[&quot;Call: print&quot;]:::process
+    N8 --&gt; N9
+    N10[&quot;Call: any -&gt; has_nan&quot;]:::process
+    N9 --&gt; N10
+    N11[&quot;Call: any -&gt; has_inf&quot;]:::process
+    N10 --&gt; N11
+    N12[&quot;Call: print&quot;]:::process
+    N11 --&gt; N12
+    N13[&quot;Call: print&quot;]:::process
+    N12 --&gt; N13
+    N14[&quot;Call: print&quot;]:::process
+    N13 --&gt; N14
+    N15{&quot;If self.size &gt; 0?&quot;}:::decision
+    N14 --&gt; N15
+    N16[&quot;Process -&gt; assign&quot;]:::process
+    N15 --&gt; N16
+    N17[&quot;Call: print&quot;]:::process
+    N16 --&gt; N17
+    N18[&quot;Call: print&quot;]:::process
+    N17 --&gt; N18
+    N19[&quot;Call: sum -&gt; zeros&quot;]:::process
+    N18 --&gt; N19
+    N20[&quot;Process -&gt; sparsity&quot;]:::process
+    N19 --&gt; N20
+    N21[&quot;Call: print&quot;]:::process
+    N20 --&gt; N21
+    N22[&quot;Merge&quot;]:::process
+    N15 --&gt; N22
+    N21 --&gt; N22
+    N23[&quot;Call: print&quot;]:::process
+    N22 --&gt; N23
+    N24[&quot;Call: sum -&gt; l1&quot;]:::process
+    N23 --&gt; N24
+    N25[&quot;Call: norm -&gt; l2&quot;]:::process
+    N24 --&gt; N25
+    N26[&quot;Call: print&quot;]:::process
+    N25 --&gt; N26
+    N27{&quot;If self.ndim &gt;= 2 and self.size &gt; 0 and (not has_nan) and (not has_inf)?&quot;}:::decision
+    N26 --&gt; N27
+    N28[&quot;Process -&gt; matrix&quot;]:::process
+    N27 --&gt; N28
+    N29{&quot;While matrix.ndim &gt; 2?&quot;}:::decision
+    N28 --&gt; N29
+    N30[&quot;Process -&gt; matrix&quot;]:::process
+    N29 --&gt; N30
+    N31[&quot;After While&quot;]:::process
+    N30 --&gt; N29
+    N29 --&gt; N31
+    N32[&quot;Try&quot;]:::process
+    N31 --&gt; N32
+    N33[&quot;Merge&quot;]:::process
+    N27 --&gt; N33
+    N32 --&gt; N33
+    N34[&quot;Call: print&quot;]:::process
+    N33 --&gt; N34
+    N35([End]):::input
+    N34 --&gt; N35
+</div>
+<br>
+<br>
+<br>
+<h3>Flow: <code>TensorVis.vis.inspect</code></h3>
+<br>
+<div class="mermaid" style="overflow-x: auto;">
+flowchart TD
+    classDef input fill:#e3f2fd,stroke:#1565c0;
+    classDef process fill:#fff,stroke:#bdbdbd;
+    classDef decision fill:#f3e5f5,stroke:#7b1fa2,stroke-dasharray: 5 5;
+    Start([Input: self]):::input
+    N1[&quot;Expr&quot;]:::process
+    Start --&gt; N1
+    N2[&quot;Call: print&quot;]:::process
+    N1 --&gt; N2
+    N3[&quot;Call: print&quot;]:::process
+    N2 --&gt; N3
+    N4[&quot;Call: _guess_dim_names -&gt; dim_names&quot;]:::process
+    N3 --&gt; N4
+    N5[&quot;Call: join -&gt; shape_str&quot;]:::process
+    N4 --&gt; N5
+    N6[&quot;Call: print&quot;]:::process
+    N5 --&gt; N6
+    N7[&quot;Call: print&quot;]:::process
+    N6 --&gt; N7
+    N8[&quot;Call: print&quot;]:::process
+    N7 --&gt; N8
+    N9[&quot;Call: print&quot;]:::process
+    N8 --&gt; N9
+    N10[&quot;Call: any -&gt; has_nan&quot;]:::process
+    N9 --&gt; N10
+    N11[&quot;Call: any -&gt; has_inf&quot;]:::process
+    N10 --&gt; N11
+    N12[&quot;Call: print&quot;]:::process
+    N11 --&gt; N12
+    N13[&quot;Call: print&quot;]:::process
+    N12 --&gt; N13
+    N14[&quot;Call: print&quot;]:::process
+    N13 --&gt; N14
+    N15{&quot;If self.size &gt; 0?&quot;}:::decision
+    N14 --&gt; N15
+    N16[&quot;Process -&gt; assign&quot;]:::process
+    N15 --&gt; N16
+    N17[&quot;Call: print&quot;]:::process
+    N16 --&gt; N17
+    N18[&quot;Call: print&quot;]:::process
+    N17 --&gt; N18
+    N19[&quot;Call: sum -&gt; zeros&quot;]:::process
+    N18 --&gt; N19
+    N20[&quot;Process -&gt; sparsity&quot;]:::process
+    N19 --&gt; N20
+    N21[&quot;Call: print&quot;]:::process
+    N20 --&gt; N21
+    N22[&quot;Merge&quot;]:::process
+    N15 --&gt; N22
+    N21 --&gt; N22
+    N23[&quot;Call: print&quot;]:::process
+    N22 --&gt; N23
+    N24[&quot;Call: sum -&gt; l1&quot;]:::process
+    N23 --&gt; N24
+    N25[&quot;Call: norm -&gt; l2&quot;]:::process
+    N24 --&gt; N25
+    N26[&quot;Call: print&quot;]:::process
+    N25 --&gt; N26
+    N27{&quot;If self.ndim &gt;= 2 and self.size &gt; 0 and (not has_nan) and (not has_inf)?&quot;}:::decision
+    N26 --&gt; N27
+    N28[&quot;Process -&gt; matrix&quot;]:::process
+    N27 --&gt; N28
+    N29{&quot;While matrix.ndim &gt; 2?&quot;}:::decision
+    N28 --&gt; N29
+    N30[&quot;Process -&gt; matrix&quot;]:::process
+    N29 --&gt; N30
+    N31[&quot;After While&quot;]:::process
+    N30 --&gt; N29
+    N29 --&gt; N31
+    N32[&quot;Try&quot;]:::process
+    N31 --&gt; N32
+    N33[&quot;Merge&quot;]:::process
+    N27 --&gt; N33
+    N32 --&gt; N33
+    N34[&quot;Call: print&quot;]:::process
+    N33 --&gt; N34
+    N35([End]):::input
+    N34 --&gt; N35
+</div>
+<br>
+<br>
+<br>
+<h3>Flow: <code>TensorVis.inspector.visualize</code></h3>
+<br>
+<div class="mermaid" style="overflow-x: auto;">
+flowchart TD
+    classDef input fill:#e3f2fd,stroke:#1565c0;
+    classDef process fill:#fff,stroke:#bdbdbd;
+    classDef decision fill:#f3e5f5,stroke:#7b1fa2,stroke-dasharray: 5 5;
+    Start([Input: self]):::input
+    N1[&quot;Expr&quot;]:::process
+    Start --&gt; N1
+    N2[&quot;Call: use&quot;]:::process
+    N1 --&gt; N2
+    N3[&quot;Call: figure -&gt; fig&quot;]:::process
+    N2 --&gt; N3
+    N4[&quot;Call: add_gridspec -&gt; gs&quot;]:::process
+    N3 --&gt; N4
+    N5[&quot;Call: add_subplot -&gt; ax1&quot;]:::process
+    N4 --&gt; N5
+    N6[&quot;Call: flatten -&gt; flat_data&quot;]:::process
+    N5 --&gt; N6
+    N7[&quot;Process -&gt; clean_data&quot;]:::process
+    N6 --&gt; N7
+    N8{&quot;If len(clean_data) &gt; 0?&quot;}:::decision
+    N7 --&gt; N8
+    N9[&quot;Call: hist&quot;]:::process
+    N8 --&gt; N9
+    N10[&quot;Call: axvline&quot;]:::process
+    N9 --&gt; N10
+    N11[&quot;Call: set_title&quot;]:::process
+    N10 --&gt; N11
+    N12[&quot;Call: set_xlabel&quot;]:::process
+    N11 --&gt; N12
+    N13[&quot;Call: set_ylabel&quot;]:::process
+    N12 --&gt; N13
+    N14[&quot;Call: legend&quot;]:::process
+    N13 --&gt; N14
+    N15[&quot;Call: text&quot;]:::process
+    N8 --&gt; N15
+    N16[&quot;Merge&quot;]:::process
+    N15 --&gt; N16
+    N14 --&gt; N16
+    N17[&quot;Call: add_subplot -&gt; ax2&quot;]:::process
+    N16 --&gt; N17
+    N18{&quot;If self.ndim == 1?&quot;}:::decision
+    N17 --&gt; N18
+    N19[&quot;Call: bar&quot;]:::process
+    N18 --&gt; N19
+    N20[&quot;Call: set_title&quot;]:::process
+    N19 --&gt; N20
+    N21{&quot;If self.ndim == 2?&quot;}:::decision
+    N18 --&gt; N21
+    N22[&quot;Call: imshow -&gt; im&quot;]:::process
+    N21 --&gt; N22
+    N23[&quot;Call: colorbar&quot;]:::process
+    N22 --&gt; N23
+    N24[&quot;Call: set_title&quot;]:::process
+    N23 --&gt; N24
+    N25{&quot;If self.ndim &gt;= 3?&quot;}:::decision
+    N21 --&gt; N25
+    N26[&quot;Process -&gt; slice_data&quot;]:::process
+    N25 --&gt; N26
+    N27{&quot;While slice_data.ndim &gt; 3?&quot;}:::decision
+    N26 --&gt; N27
+    N28[&quot;Process -&gt; slice_data&quot;]:::process
+    N27 --&gt; N28
+    N29[&quot;After While&quot;]:::process
+    N28 --&gt; N27
+    N27 --&gt; N29
+    N30{&quot;If slice_data.shape[0] &gt; slice_data.shape[-1] and slice_data.shape[-1] &gt; 1?&quot;}:::decision
+    N29 --&gt; N30
+    N31[&quot;Call: transpose -&gt; slice_data&quot;]:::process
+    N30 --&gt; N31
+    N32[&quot;Merge&quot;]:::process
+    N30 --&gt; N32
+    N31 --&gt; N32
+    N33[&quot;Call: min -&gt; num_slices&quot;]:::process
+    N32 --&gt; N33
+    N34[&quot;Process -&gt; assign&quot;]:::process
+    N33 --&gt; N34
+    N35[&quot;Call: zeros -&gt; montage&quot;]:::process
+    N34 --&gt; N35
+    N36{&quot;For i?&quot;}:::decision
+    N35 --&gt; N36
+    N37[&quot;Process -&gt; assign&quot;]:::process
+    N36 --&gt; N37
+    N38[&quot;After For&quot;]:::process
+    N37 --&gt; N36
+    N36 --&gt; N38
+    N39[&quot;Call: imshow -&gt; im&quot;]:::process
+    N38 --&gt; N39
+    N40[&quot;Call: colorbar&quot;]:::process
+    N39 --&gt; N40
+    N41[&quot;Call: set_title&quot;]:::process
+    N40 --&gt; N41
+    N42[&quot;Call: axis&quot;]:::process
+    N41 --&gt; N42
+    N43[&quot;Merge&quot;]:::process
+    N25 --&gt; N43
+    N42 --&gt; N43
+    N44[&quot;Merge&quot;]:::process
+    N43 --&gt; N44
+    N24 --&gt; N44
+    N45[&quot;Merge&quot;]:::process
+    N44 --&gt; N45
+    N20 --&gt; N45
+    N46[&quot;Call: add_subplot -&gt; ax3&quot;]:::process
+    N45 --&gt; N46
+    N47{&quot;If self.ndim &gt;= 2 and self.size &gt; 0?&quot;}:::decision
+    N46 --&gt; N47
+    N48[&quot;Process -&gt; matrix&quot;]:::process
+    N47 --&gt; N48
+    N49{&quot;While matrix.ndim &gt; 2?&quot;}:::decision
+    N48 --&gt; N49
+    N50[&quot;Process -&gt; matrix&quot;]:::process
+    N49 --&gt; N50
+    N51[&quot;After While&quot;]:::process
+    N50 --&gt; N49
+    N49 --&gt; N51
+    N52[&quot;Try&quot;]:::process
+    N51 --&gt; N52
+    N53[&quot;Call: text&quot;]:::process
+    N47 --&gt; N53
+    N54[&quot;Call: axis&quot;]:::process
+    N53 --&gt; N54
+    N55[&quot;Merge&quot;]:::process
+    N54 --&gt; N55
+    N52 --&gt; N55
+    N56[&quot;Call: tight_layout&quot;]:::process
+    N55 --&gt; N56
+    N57[&quot;Call: show&quot;]:::process
+    N56 --&gt; N57
+    N58([End]):::input
+    N57 --&gt; N58
+</div>
+<br>
+<br>
+<br>
+<h3>Flow: <code>TensorVis.vis.visualize</code></h3>
+<br>
+<div class="mermaid" style="overflow-x: auto;">
+flowchart TD
+    classDef input fill:#e3f2fd,stroke:#1565c0;
+    classDef process fill:#fff,stroke:#bdbdbd;
+    classDef decision fill:#f3e5f5,stroke:#7b1fa2,stroke-dasharray: 5 5;
+    Start([Input: self]):::input
+    N1[&quot;Expr&quot;]:::process
+    Start --&gt; N1
+    N2[&quot;Call: use&quot;]:::process
+    N1 --&gt; N2
+    N3[&quot;Call: figure -&gt; fig&quot;]:::process
+    N2 --&gt; N3
+    N4[&quot;Call: add_gridspec -&gt; gs&quot;]:::process
+    N3 --&gt; N4
+    N5[&quot;Call: add_subplot -&gt; ax1&quot;]:::process
+    N4 --&gt; N5
+    N6[&quot;Call: flatten -&gt; flat_data&quot;]:::process
+    N5 --&gt; N6
+    N7[&quot;Process -&gt; clean_data&quot;]:::process
+    N6 --&gt; N7
+    N8{&quot;If len(clean_data) &gt; 0?&quot;}:::decision
+    N7 --&gt; N8
+    N9[&quot;Call: hist&quot;]:::process
+    N8 --&gt; N9
+    N10[&quot;Call: axvline&quot;]:::process
+    N9 --&gt; N10
+    N11[&quot;Call: set_title&quot;]:::process
+    N10 --&gt; N11
+    N12[&quot;Call: set_xlabel&quot;]:::process
+    N11 --&gt; N12
+    N13[&quot;Call: set_ylabel&quot;]:::process
+    N12 --&gt; N13
+    N14[&quot;Call: legend&quot;]:::process
+    N13 --&gt; N14
+    N15[&quot;Call: text&quot;]:::process
+    N8 --&gt; N15
+    N16[&quot;Merge&quot;]:::process
+    N15 --&gt; N16
+    N14 --&gt; N16
+    N17[&quot;Call: add_subplot -&gt; ax2&quot;]:::process
+    N16 --&gt; N17
+    N18{&quot;If self.ndim == 1?&quot;}:::decision
+    N17 --&gt; N18
+    N19[&quot;Call: bar&quot;]:::process
+    N18 --&gt; N19
+    N20[&quot;Call: set_title&quot;]:::process
+    N19 --&gt; N20
+    N21{&quot;If self.ndim == 2?&quot;}:::decision
+    N18 --&gt; N21
+    N22[&quot;Call: imshow -&gt; im&quot;]:::process
+    N21 --&gt; N22
+    N23[&quot;Call: colorbar&quot;]:::process
+    N22 --&gt; N23
+    N24[&quot;Call: set_title&quot;]:::process
+    N23 --&gt; N24
+    N25{&quot;If self.ndim &gt;= 3?&quot;}:::decision
+    N21 --&gt; N25
+    N26[&quot;Process -&gt; slice_data&quot;]:::process
+    N25 --&gt; N26
+    N27{&quot;While slice_data.ndim &gt; 3?&quot;}:::decision
+    N26 --&gt; N27
+    N28[&quot;Process -&gt; slice_data&quot;]:::process
+    N27 --&gt; N28
+    N29[&quot;After While&quot;]:::process
+    N28 --&gt; N27
+    N27 --&gt; N29
+    N30{&quot;If slice_data.shape[0] &gt; slice_data.shape[-1] and slice_data.shape[-1] &gt; 1?&quot;}:::decision
+    N29 --&gt; N30
+    N31[&quot;Call: transpose -&gt; slice_data&quot;]:::process
+    N30 --&gt; N31
+    N32[&quot;Merge&quot;]:::process
+    N30 --&gt; N32
+    N31 --&gt; N32
+    N33[&quot;Call: min -&gt; num_slices&quot;]:::process
+    N32 --&gt; N33
+    N34[&quot;Process -&gt; assign&quot;]:::process
+    N33 --&gt; N34
+    N35[&quot;Call: zeros -&gt; montage&quot;]:::process
+    N34 --&gt; N35
+    N36{&quot;For i?&quot;}:::decision
+    N35 --&gt; N36
+    N37[&quot;Process -&gt; assign&quot;]:::process
+    N36 --&gt; N37
+    N38[&quot;After For&quot;]:::process
+    N37 --&gt; N36
+    N36 --&gt; N38
+    N39[&quot;Call: imshow -&gt; im&quot;]:::process
+    N38 --&gt; N39
+    N40[&quot;Call: colorbar&quot;]:::process
+    N39 --&gt; N40
+    N41[&quot;Call: set_title&quot;]:::process
+    N40 --&gt; N41
+    N42[&quot;Call: axis&quot;]:::process
+    N41 --&gt; N42
+    N43[&quot;Merge&quot;]:::process
+    N25 --&gt; N43
+    N42 --&gt; N43
+    N44[&quot;Merge&quot;]:::process
+    N43 --&gt; N44
+    N24 --&gt; N44
+    N45[&quot;Merge&quot;]:::process
+    N44 --&gt; N45
+    N20 --&gt; N45
+    N46[&quot;Call: add_subplot -&gt; ax3&quot;]:::process
+    N45 --&gt; N46
+    N47{&quot;If self.ndim &gt;= 2 and self.size &gt; 0?&quot;}:::decision
+    N46 --&gt; N47
+    N48[&quot;Process -&gt; matrix&quot;]:::process
+    N47 --&gt; N48
+    N49{&quot;While matrix.ndim &gt; 2?&quot;}:::decision
+    N48 --&gt; N49
+    N50[&quot;Process -&gt; matrix&quot;]:::process
+    N49 --&gt; N50
+    N51[&quot;After While&quot;]:::process
+    N50 --&gt; N49
+    N49 --&gt; N51
+    N52[&quot;Try&quot;]:::process
+    N51 --&gt; N52
+    N53[&quot;Call: text&quot;]:::process
+    N47 --&gt; N53
+    N54[&quot;Call: axis&quot;]:::process
+    N53 --&gt; N54
+    N55[&quot;Merge&quot;]:::process
+    N54 --&gt; N55
+    N52 --&gt; N55
+    N56[&quot;Call: tight_layout&quot;]:::process
+    N55 --&gt; N56
+    N57[&quot;Call: show&quot;]:::process
+    N56 --&gt; N57
+    N58([End]):::input
+    N57 --&gt; N58
+</div>
+<br>
+<br>
+<br>
+<br>
+---<br>
+<br>
+<h2>Additional Repository Reports</h2>
+- Repository index: [INDEX.md](Tensorvis/INDEX.md) (HTML: [INDEX.html](Tensorvis/INDEX.html))<br>
+- Merged dynamic report: [Tensorvis_merged_dynamic.md](Tensorvis/dynamic/Tensorvis_merged_dynamic.md) (HTML: [Tensorvis_merged_dynamic.html](Tensorvis/dynamic/Tensorvis_merged_dynamic.html))<br>
+<br>
+
+    <!-- Import Mermaid.js -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ 
+            startOnLoad: true, 
+            maxTextSize: 1000000,  
+            maxEdges: 100000, 
+            theme: 'default',
+            flowchart: { 
+                useMaxWidth: false, 
+                htmlLabels: true,
+                rankSpacing: 150, 
+                nodeSpacing: 100,
+                curve: 'basis' 
+            } 
+        });
+    </script>
+</body>
+</html>
+    

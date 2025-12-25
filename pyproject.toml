@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repo-inspector"
+version = "0.1.0"
+description = "An analysis tool to inspect Python project structures from source code."
+readme = "README.md"
+license = "MIT"
+authors = [{name = "Joe Hoye Dow", email = "luxunisgod123@gmail.com"}] 
+requires-python = ">=3.8"
+dependencies = [
+    "typer>=0.20.0",
+    "networkx>=3.6",
+]
+
+[project.scripts]
+repo-inspector = "src.main:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+     
